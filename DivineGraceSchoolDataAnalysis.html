@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Divine Grace School | KG 1 – SS 3 Term &amp; Session Analytics | Donemmynaija Software Development</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="Donemmynaija_styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body class="Donemmynaija_body">
+
+  <!-- TOP NAVIGATION & SCHOOL HEADER -->
+  <header class="Donemmynaija_topbar">
+    <div class="Donemmynaija_topbar_inner">
+      <div class="Donemmynaija_brand">
+        <div class="Donemmynaija_logo_badge" aria-hidden="true">DGS</div>
+        <div>
+          <h1 class="Donemmynaija_school_title">Divine Grace School</h1>
+          <p class="Donemmynaija_school_subtitle">Awoyaya, Lekki, Lagos, Nigeria &bull; KG 1 – SS 3 First, Second &amp; 3rd Term + Overall Session Analytics</p>
+        </div>
+      </div>
+
+      <div class="Donemmynaija_header_actions">
+        <div class="Donemmynaija_dev_pill">
+          <span class="Donemmynaija_pulse_dot"></span>
+          Developed by Donemmynaija Software Development
+        </div>
+        <button id="Donemmynaija_openModalBtn" class="Donemmynaija_btn Donemmynaija_btn_primary" type="button">
+          + Record Student Session
+        </button>
+        <button id="Donemmynaija_clearOldBtn" class="Donemmynaija_btn Donemmynaija_btn_secondary" type="button">
+          Clear Old Records
+        </button>
+        <button id="Donemmynaija_exportCsvBtn" class="Donemmynaija_btn Donemmynaija_btn_secondary" type="button">
+          Export CSV
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="Donemmynaija_container">
+
+    <!-- FILTER & CONTROL BAR -->
+    <section class="Donemmynaija_filter_bar" aria-label="Analytics Filters">
+      <div class="Donemmynaija_filter_group">
+        <label class="Donemmynaija_label" for="Donemmynaija_termViewSelect">Term / Session View</label>
+        <select id="Donemmynaija_termViewSelect" class="Donemmynaija_select">
+          <option value="SESSION" selected>Overall Term / Session (1st + 2nd + 3rd)</option>
+          <option value="FIRST">First Term Only (/100)</option>
+          <option value="SECOND">Second Term Only (/100)</option>
+          <option value="THIRD">3rd Term Only (/100)</option>
+        </select>
+      </div>
+
+      <div class="Donemmynaija_filter_group">
+        <label class="Donemmynaija_label" for="Donemmynaija_sectionSelect">School Section</label>
+        <select id="Donemmynaija_sectionSelect" class="Donemmynaija_select">
+          <option value="ALL">All Sections (KG 1 – SS 3)</option>
+          <option value="Early Years">Early Years (KG 1 – Nursery 2)</option>
+          <option value="Primary">Primary School (Primary 1 – 6)</option>
+          <option value="Junior Secondary">Junior Secondary (JSS 1 – 3)</option>
+          <option value="Senior Secondary">Senior Secondary (SS 1 – 3)</option>
+        </select>
+      </div>
+
+      <div class="Donemmynaija_filter_group">
+        <label class="Donemmynaija_label" for="Donemmynaija_classSelect">Specific Class (KG 1 – SS 3)</label>
+        <select id="Donemmynaija_classSelect" class="Donemmynaija_select">
+          <option value="ALL">All Classes (KG 1 – SS 3)</option>
+          <optgroup label="Early Years">
+            <option value="KG 1">KG 1</option>
+            <option value="KG 2">KG 2</option>
+            <option value="Nursery 1">Nursery 1</option>
+            <option value="Nursery 2">Nursery 2</option>
+          </optgroup>
+          <optgroup label="Primary School">
+            <option value="Primary 1">Primary 1</option>
+            <option value="Primary 2">Primary 2</option>
+            <option value="Primary 3">Primary 3</option>
+            <option value="Primary 4">Primary 4</option>
+            <option value="Primary 5">Primary 5</option>
+            <option value="Primary 6">Primary 6</option>
+          </optgroup>
+          <optgroup label="Junior Secondary">
+            <option value="JSS 1">JSS 1</option>
+            <option value="JSS 2">JSS 2</option>
+            <option value="JSS 3">JSS 3</option>
+          </optgroup>
+          <optgroup label="Senior Secondary">
+            <option value="SS 1">SS 1</option>
+            <option value="SS 2">SS 2</option>
+            <option value="SS 3">SS 3</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <div class="Donemmynaija_filter_group">
+        <label class="Donemmynaija_label" for="Donemmynaija_statusFilter">Intervention Filter</label>
+        <select id="Donemmynaija_statusFilter" class="Donemmynaija_select">
+          <option value="ALL">All Students</option>
+          <option value="AT_RISK">At-Risk (&lt;50% Score or &lt;80% Attendance)</option>
+          <option value="DISTINCTION">Distinction Scholars (&ge;75% Score)</option>
+          <option value="FEE_OWING">Outstanding Session Fees</option>
+        </select>
+      </div>
+
+      <div class="Donemmynaija_filter_group Donemmynaija_search_wrap">
+        <label class="Donemmynaija_label" for="Donemmynaija_searchInput">Search Student / ID</label>
+        <input id="Donemmynaija_searchInput" class="Donemmynaija_input" type="search" placeholder="e.g., DGS-001 or Adebayo..." />
+      </div>
+    </section>
+
+    <!-- KPI SUMMARY CARDS -->
+    <section class="Donemmynaija_kpi_grid" aria-label="Key Performance Indicators">
+      <article class="Donemmynaija_kpi_card">
+        <span class="Donemmynaija_kpi_label">Active Cohort Size</span>
+        <strong id="Donemmynaija_kpiEnrollment" class="Donemmynaija_kpi_value">0</strong>
+        <span id="Donemmynaija_kpiEnrollmentSub" class="Donemmynaija_kpi_meta">Across KG 1 – SS 3</span>
+      </article>
+
+      <article class="Donemmynaija_kpi_card">
+        <span id="Donemmynaija_kpiPassRateLabel" class="Donemmynaija_kpi_label">Overall Session Pass Rate (&ge;50%)</span>
+        <strong id="Donemmynaija_kpiPassRate" class="Donemmynaija_kpi_value">0%</strong>
+        <span id="Donemmynaija_kpiPassRateSub" class="Donemmynaija_kpi_meta">0 of 0 students passed</span>
+      </article>
+
+      <article class="Donemmynaija_kpi_card">
+        <span id="Donemmynaija_kpiMeanScoreLabel" class="Donemmynaija_kpi_label">Overall Session Mean Score</span>
+        <strong id="Donemmynaija_kpiMeanScore" class="Donemmynaija_kpi_value">0.0</strong>
+        <span id="Donemmynaija_kpiMeanScoreSub" class="Donemmynaija_kpi_meta">Avg of 1st, 2nd &amp; 3rd Term</span>
+      </article>
+
+      <article class="Donemmynaija_kpi_card">
+        <span class="Donemmynaija_kpi_label">Mean Attendance Rate</span>
+        <strong id="Donemmynaija_kpiAttendance" class="Donemmynaija_kpi_value">0%</strong>
+        <span id="Donemmynaija_kpiAttendanceSub" class="Donemmynaija_kpi_meta">Target: &ge;90% Punctuality</span>
+      </article>
+
+      <article class="Donemmynaija_kpi_card">
+        <span class="Donemmynaija_kpi_label">Session Bursary Clearance</span>
+        <strong id="Donemmynaija_kpiFeeClearance" class="Donemmynaija_kpi_value">0%</strong>
+        <span id="Donemmynaija_kpiFeeSub" class="Donemmynaija_kpi_meta">&#8358;0 collected</span>
+      </article>
+    </section>
+
+    <!-- ANALYST EXECUTIVE INSIGHTS PANEL -->
+    <section class="Donemmynaija_insights_card" aria-label="Executive Analyst Findings">
+      <div class="Donemmynaija_section_header">
+        <div>
+          <h2 class="Donemmynaija_section_title">Executive Data Analyst Findings &amp; Session Summary</h2>
+          <p class="Donemmynaija_section_desc">Automated diagnostic insights across First Term, Second Term, 3rd Term, and Overall Session</p>
+        </div>
+        <span id="Donemmynaija_cohortBadge" class="Donemmynaija_badge Donemmynaija_badge_info">Overall Session</span>
+      </div>
+      <div id="Donemmynaija_insightsGrid" class="Donemmynaija_insights_grid"></div>
+    </section>
+
+    <!-- ANALYTICS CHARTS GRID -->
+    <section class="Donemmynaija_charts_grid" aria-label="Visual Data Charts">
+      <div class="Donemmynaija_chart_card Donemmynaija_chart_wide">
+        <div class="Donemmynaija_chart_head">
+          <h3 class="Donemmynaija_chart_title">First Term vs. Second Term vs. 3rd Term vs. Overall Session</h3>
+          <span class="Donemmynaija_chart_tag">Term &amp; Session Progression</span>
+        </div>
+        <div class="Donemmynaija_canvas_box">
+          <canvas id="Donemmynaija_termComparisonChart"></canvas>
+        </div>
+      </div>
+
+      <div class="Donemmynaija_chart_card">
+        <div class="Donemmynaija_chart_head">
+          <h3 class="Donemmynaija_chart_title">Class-by-Class Active View Score (KG 1 &rarr; SS 3)</h3>
+          <span class="Donemmynaija_chart_tag">Mean / 100</span>
+        </div>
+        <div class="Donemmynaija_canvas_box">
+          <canvas id="Donemmynaija_classProgressionChart"></canvas>
+        </div>
+      </div>
+
+      <div class="Donemmynaija_chart_card">
+        <div class="Donemmynaija_chart_head">
+          <h3 class="Donemmynaija_chart_title">Section Pass Rate: 3rd Term vs. Overall Session</h3>
+          <span class="Donemmynaija_chart_tag">Pass Rate (%)</span>
+        </div>
+        <div class="Donemmynaija_canvas_box">
+          <canvas id="Donemmynaija_sectionPassChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- STUDENT PERFORMANCE & INTERVENTION LEDGER -->
+    <section class="Donemmynaija_table_card" aria-label="Student Term and Session Ledger">
+      <div class="Donemmynaija_section_header">
+        <div>
+          <h2 class="Donemmynaija_section_title">Student Term &amp; Overall Session Register (KG 1 – SS 3)</h2>
+          <p class="Donemmynaija_section_desc">Tracks First Term, Second Term, 3rd Term, and Overall Term/Session average &bull; Click headers to sort</p>
+        </div>
+        <span id="Donemmynaija_recordCountBadge" class="Donemmynaija_badge Donemmynaija_badge_neutral">0 Records</span>
+      </div>
+
+      <div class="Donemmynaija_table_responsive">
+        <table class="Donemmynaija_table">
+          <thead>
+            <tr>
+              <th data-sort="id">ID</th>
+              <th data-sort="name">Student Name</th>
+              <th data-sort="class">Class</th>
+              <th data-sort="firstTerm">1st Term</th>
+              <th data-sort="secondTerm">2nd Term</th>
+              <th data-sort="thirdTerm">3rd Term</th>
+              <th data-sort="sessionAvg">Overall Session</th>
+              <th data-sort="grade">Session Grade</th>
+              <th data-sort="attendance">Attendance</th>
+              <th data-sort="feeBalance">Fee Bal (&#8358;)</th>
+              <th>Analyst Status</th>
+            </tr>
+          </thead>
+          <tbody id="Donemmynaija_studentTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ADD STUDENT RECORD MODAL -->
+  <div id="Donemmynaija_addModal" class="Donemmynaija_modal_backdrop" role="dialog" aria-modal="true" aria-labelledby="Donemmynaija_modalTitle" hidden>
+    <div class="Donemmynaija_modal_box">
+      <div class="Donemmynaija_modal_header">
+        <h3 id="Donemmynaija_modalTitle" class="Donemmynaija_modal_title">Record Student Term &amp; Session Data</h3>
+        <button id="Donemmynaija_closeModalBtn" class="Donemmynaija_icon_btn" type="button" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="Donemmynaija_addStudentForm" class="Donemmynaija_form_grid">
+        <div class="Donemmynaija_form_field Donemmynaija_form_full">
+          <label style="display:flex; align-items:center; gap:8px; font-size:0.84rem; font-weight:600; cursor:pointer;">
+            <input id="Donemmynaija_clearOldCheckbox" type="checkbox" checked />
+            Clear existing/old records first (start fresh dataset with this entry)
+          </label>
+        </div>
+
+        <div class="Donemmynaija_form_field">
+          <label class="Donemmynaija_label" for="Donemmynaija_newName">Full Name</label>
+          <input id="Donemmynaija_newName" class="Donemmynaija_input" type="text" required placeholder="e.g., Chukwuemeka Chisom" />
+        </div>
+
+        <div class="Donemmynaija_form_field">
+          <label class="Donemmynaija_label" for="Donemmynaija_newClass">Class (KG 1 – SS 3)</label>
+          <select id="Donemmynaija_newClass" class="Donemmynaija_select" required>
+            <option value="KG 1">KG 1</option>
+            <option value="KG 2">KG 2</option>
+            <option value="Nursery 1">Nursery 1</option>
+            <option value="Nursery 2">Nursery 2</option>
+            <option value="Primary 1">Primary 1</option>
+            <option value="Primary 2">Primary 2</option>
+            <option value="Primary 3">Primary 3</option>
+            <option value="Primary 4">Primary 4</option>
+            <option value="Primary 5">Primary 5</option>
+            <option value="Primary 6">Primary 6</option>
+            <option value="JSS 1" selected>JSS 1</option>
+            <option value="JSS 2">JSS 2</option>
+            <option value="JSS 3">JSS 3</option>
+            <option value="SS 1">SS 1</option>
+            <option value="SS 2">SS 2</option>
+            <option value="SS 3">SS 3</option>
+          </select>
+        </div>
+
+        <div class="Donemmynaija_form_field">
+          <label class="Donemmynaija_label" for="Donemmynaija_newFirstTerm">First Term Score (/100)</label>
+          <input id="Donemmynaija_newFirstTerm" class="Donemmynaija_input" type="number" min="0" max="100" value="72" required />
+        </div>
+
+        <div class="Donemmynaija_form_field">
+          <label class="Donemmynaija_label" for="Donemmynaija_newSecondTerm">Second Term Score (/100)</label>
+          <input id="Donemmynaija_newSecondTerm" class="Donemmynaija_input" type="number" min="0" max="100" value="75" required />
+        </div>
+
+        <div class="Donemmynaija_form_field">
+          <label class="Donemmynaija_label" for="Donemmynaija_newThirdTerm">3rd Term Score (/100)</label>
+          <input id="Donemmynaija_newThirdTerm" class="Donemmynaija_input" type="number" min="0" max="100" value="78" required />
+        </div>
+
+        <div class="Donemmynaija_form_field">
+          <label class="Donemmynaija_label" for="Donemmynaija_newAttendance">Session Days Present (of 195)</label>
+          <input id="Donemmynaija_newAttendance" class="Donemmynaija_input" type="number" min="0" max="195" value="182" required />
+        </div>
+
+        <div class="Donemmynaija_form_field Donemmynaija_form_full">
+          <label class="Donemmynaija_label" for="Donemmynaija_newFeePaid">Total Session Fees Paid (&#8358;)</label>
+          <input id="Donemmynaija_newFeePaid" class="Donemmynaija_input" type="number" min="0" step="1000" value="285000" required />
+        </div>
+
+        <div class="Donemmynaija_modal_footer Donemmynaija_form_full">
+          <button id="Donemmynaija_cancelModalBtn" class="Donemmynaija_btn Donemmynaija_btn_secondary" type="button">Cancel</button>
+          <button class="Donemmynaija_btn Donemmynaija_btn_primary" type="submit">Save &amp; Compute Session</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="Donemmynaija_footer">
+    <div class="Donemmynaija_footer_inner">
+      <p><strong>Divine Grace School</strong> &bull; Awoyaya, Lekki, Lagos State, Nigeria (KG 1 – SS 3 First, Second, 3rd Term &amp; Session Analytics)</p>
+      <p class="Donemmynaija_dev_credit">Developed by <strong>Donemmynaija Software Development</strong></p>
+    </div>
+  </footer>
+
+  <!-- MODULAR JAVASCRIPT FILES -->
+  <script src="Donemmynaija_data.js"></script>
+  <script src="Donemmynaija_app.js"></script>
+</body>
+</html>
